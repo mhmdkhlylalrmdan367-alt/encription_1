@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classical Cryptography</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="logo">🔐</div>
+        <div>
+            <h1>Classical Cryptography</h1>
+            <p>منصة خوارزميات التشفير الكلاسيكية</p>
+        </div>
+    </header>
+
+    <div class="main-container">
+
+        <aside class="sidebar">
+            <h2>الخوارزميات</h2>
+
+            <button class="algorithm active"
+                onclick="selectAlgorithm('caesar', this)">
+                <span>01</span> Caesar Cipher
+            </button>
+
+            <button class="algorithm"
+                onclick="selectAlgorithm('affine', this)">
+                <span>02</span> Affine Cipher
+            </button>
+
+            <button class="algorithm"
+                onclick="selectAlgorithm('hill', this)">
+                <span>03</span> Hill Cipher
+            </button>
+
+            <button class="algorithm"
+                onclick="selectAlgorithm('hillAffine', this)">
+                <span>04</span> Hill & Affine
+            </button>
+
+            <button class="algorithm"
+                onclick="selectAlgorithm('vigenere', this)">
+                <span>05</span> Vigenere Cipher
+            </button>
+
+            <div class="sidebar-info">
+                <h3>معلومات المشروع</h3>
+                <p>Classical Encryption Algorithms</p>
+                <p>HTML / CSS / JavaScript</p>
+            </div>
+        </aside>
+
+        <main class="content">
+
+            <div class="welcome">
+                <div>
+                    <h2 id="algorithmTitle">Caesar Cipher</h2>
+                    <p id="algorithmDescription">
+                        خوارزمية قيصر للتشفير باستخدام الإزاحة.
+                    </p>
+                </div>
+                <div class="lock-icon">🔒</div>
+            </div>
+
+            <section class="panel">
+
+                <h3>📝 النص الأصلي</h3>
+
+                <textarea id="inputText"
+                    placeholder="اكتب النص المراد تشفيره هنا..."></textarea>
+
+                <div class="key-section">
+
+                    <h3>🔑 مفاتيح التشفير</h3>
+
+                    <div id="keyFields">
+
+                        <!-- Caesar -->
+                        <div class="key-field" id="caesarFields">
+                            <label>قيمة الإزاحة (Shift)</label>
+                            <input type="number" id="caesarKey"
+                                value="3">
+                        </div>
+
+                        <!-- Affine -->
+                        <div class="key-field hidden" id="affineFields">
+                            <label>المفتاح A</label>
+                            <input type="number" id="affineA" value="5">
+
+                            <label>المفتاح B</label>
+                            <input type="number" id="affineB" value="8">
+                        </div>
+
+                        <!-- Hill -->
+                        <div class="key-field hidden" id="hillFields">
+                            <label>مصفوفة المفتاح (2 × 2)</label>
+                            <div class="matrix">
+                                <input type="number" id="hillA" value="3">
+                                <input type="number" id="hillB" value="3">
+                                <input type="number" id="hillC" value="2">
+                                <input type="number" id="hillD" value="5">
+                            </div>
+                            <small>أدخل عناصر المصفوفة بالترتيب.</small>
+                        </div>
+
+                        <!-- Hill & Affine -->
+                        <div class="key-field hidden" id="hillAffineFields">
+                            <label>مصفوفة Hill (2 × 2)</label>
+                            <div class="matrix">
+                                <input type="number" id="haA" value="3">
+                                <input type="number" id="haB" value="3">
+                                <input type="number" id="haC" value="2">
+                                <input type="number" id="haD" value="5">
+                            </div>
+
+                            <label>Affine Key A</label>
+                            <input type="number" id="haAffineA" value="5">
+
+                            <label>Affine Key B</label>
+                            <input type="number" id="haAffineB" value="8">
+                        </div>
+
+                        <!-- Vigenere -->
+                        <div class="key-field hidden" id="vigenereFields">
+                            <label>الكلمة المفتاحية (Keyword)</label>
+                            <input type="text" id="vigenereKey"
+                                value="LEMON"
+                                placeholder="Enter keyword">
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="buttons">
+                    <button class="encrypt-btn" onclick="processCipher('encrypt')">
+                        🔐 تشفير Encrypt
+                    </button>
+
+                    <button class="decrypt-btn" onclick="processCipher('decrypt')">
+                        🔓 فك التشفير Decrypt
+                    </button>
+                </div>
+
+            </section>
+
+            <section class="result-panel">
+
+                <div class="result-header">
+                    <h3>📄 النتيجة</h3>
+                    <span id="status">Waiting...</span>
+                </div>
+
+                <textarea id="result"
+                    readonly
+                    placeholder="ستظهر النتيجة هنا..."></textarea>
+
+                <div class="result-buttons">
+                    <button onclick="copyResult()">📋 نسخ النتيجة</button>
+                    <button onclick="clearAll()">🗑 مسح الكل</button>
+                </div>
+
+            </section>
+
+            <section class="info-panel">
+                <h3>💡 معلومات الخوارزمية</h3>
+                <p id="algorithmInfo">
+                    Caesar Cipher هي خوارزمية تستبدل كل حرف بحرف آخر
+                    حسب قيمة الإزاحة المحددة.
+                </p>
+            </section>
+
+        </main>
+
+    </div>
+
+    <footer>
+        <p>Classical Cryptography Project © 2026</p>
+        <p>Educational Encryption Platform</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
